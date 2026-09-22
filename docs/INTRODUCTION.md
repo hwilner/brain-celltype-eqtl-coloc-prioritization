@@ -2,7 +2,7 @@
 
 **Series note:** This is **Paper 3 of 4** in the GWAS × brain cell-type series. **It builds on Paper 1** (`gwas-brain-celltype-heritability`), which supplies the prioritized cell types and loci; Paper 2's concordance results inform cross-species interpretation of prioritized genes.
 
-![Concept figure: GWAS risk loci and cell-type brain eQTLs feed Bayesian colocalization and TWAS, producing a locus-by-gene-by-cell-type prioritization table, a druggable-target shortlist, and a concordance check against Paper 1's heritability-enriched cell types.](figures/concept_figure.png)
+**Concept figure:** see [figures/concept_figure.md](figures/concept_figure.md) for the canonical Mermaid concept diagram.
 
 *Concept figure: the Paper 3 pipeline — per-locus colocalization and TWAS against cell-type eQTLs converge on a locus × gene × cell-type prioritization table. (Mermaid-renderable version: [figures/concept_figure.md](figures/concept_figure.md).)*
 
