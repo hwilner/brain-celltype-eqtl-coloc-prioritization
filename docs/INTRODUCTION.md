@@ -14,7 +14,7 @@ The dominant mechanistic hypothesis for noncoding risk is regulatory: causal var
 
 Until recently, brain eQTL resources were bulk-tissue. Bulk cortical eQTLs average over dozens of cell types, so a colocalization driven by a rare cell type (e.g., microglia, a few percent of cortical cells) is diluted or invisible, and a positive bulk colocalization cannot say *which* cell type mediates the effect. This matters most for exactly the diseases at stake: for AD, Paper 1 confirms and sharpens the known concentration of heritability in microglial and astrocyte programs [7,8], while for schizophrenia and depression the signal is neuronal but split across excitatory and inhibitory subtypes [9,10]. Cell-type-resolved eQTL maps change this picture. Single-nucleus eQTL studies across human brain donors now report expression-genetic effects resolved to major cell types — and increasingly to subtypes and glial states — at a scale where per-locus, per-cell-type colocalization against GWAS becomes feasible for the first time.
 
-Paper 1 of this series answers the *where* question at the level of heritability: which cell types carry excess trait heritability, using S-LDSC, MAGMA, and sc-linker on the Allen Brain Cell Atlas whole-human-brain taxonomy (~3M nuclei, >3,000 types) [11,12–14]. But heritability enrichment is genome-wide and cell-type-level; it does not nominate individual genes at individual loci. This paper answers the *which gene* question. The two designs are complementary and mutually validating: a gene prioritized by cell-type colocalization is far more credible when it sits in a cell type independently implicated by heritability enrichment, and heritability enrichments gain mechanistic specificity when they resolve into concrete locus-to-gene assignments. Cell-type eQTL colocalization is the bridge between the two.
+Paper 1 of this series answers the *where* question at the level of heritability: which cell types carry excess trait heritability, using S-LDSC, MAGMA, and sc-linker on the Allen Brain Cell Atlas whole-human-brain taxonomy (~3M nuclei, >3,000 types) [11–14]. But heritability enrichment is genome-wide and cell-type-level; it does not nominate individual genes at individual loci. This paper answers the *which gene* question. The two designs are complementary and mutually validating: a gene prioritized by cell-type colocalization is far more credible when it sits in a cell type independently implicated by heritability enrichment, and heritability enrichments gain mechanistic specificity when they resolve into concrete locus-to-gene assignments. Cell-type eQTL colocalization is the bridge between the two.
 
 ## Prior work and gap
 
@@ -49,7 +49,7 @@ For every AD/PD genome-wide significant locus (clumped from harmonized summary s
 1. A locus × gene × cell-type prioritization table for AD and PD GWAS, with posterior evidence per assignment.
 2. Quantification of how often cell-type eQTLs resolve loci that bulk eQTLs cannot.
 3. A validated, reusable coloc/TWAS pipeline applied unchanged to psychiatric GWAS in Paper 4.
-4. A druggable-target shortlist grounded in cell type-specific genetic evidence.
+4. A druggable-target shortlist grounded in cell-type-specific genetic evidence.
 
 ## Scope and boundary
 
