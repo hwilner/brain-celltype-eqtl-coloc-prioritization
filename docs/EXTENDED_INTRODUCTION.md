@@ -4,9 +4,13 @@
 
 **Builds on:** Paper 1 (`gwas-brain-celltype-heritability`), which supplies the prioritized cell types and loci — with **real results already in hand**: FinnGen R11 Alzheimer's (AD) heritability concentrated in OPCs (z = 5.73), vascular cells (z = 5.51), and microglia (z = 3.84); Parkinson's (PD) enriched in 11 cell clusters at FDR < 0.05 (top: CA4_197, p = 5.3e-13). **Informed by:** Paper 2's cross-species concordance. **Consumed by:** Paper 4 (`psych-gwas-celltype-extension`), which reuses this pipeline unchanged.
 
-![Concept figure: GWAS risk loci and cell-type brain eQTLs feed Bayesian colocalization and TWAS, producing a locus-by-gene-by-cell-type prioritization table.](figures/concept_figure.png)
+![Concept figure: GWAS risk loci and cell-type brain eQTLs feed Bayesian colocalization and TWAS, producing a locus-by-gene-by-cell-type prioritization table.](figures/01-concept-schematic.png)
 
 *Concept figure: the Paper 3 pipeline in one picture. (Mermaid-renderable version: [figures/concept_figure.md](figures/concept_figure.md).)*
+
+![Data collection and measurement workflow: cell-type-resolved eQTL summary data from brain single-cell studies are paired with harmonized GWAS loci for colocalization analysis](figures/02-data-collection.png)
+
+*Data workflow: Cell-type-resolved eQTL summary data from brain single-cell studies are paired with harmonized GWAS loci for colocalization analysis.*
 
 ## The sixty-second version
 

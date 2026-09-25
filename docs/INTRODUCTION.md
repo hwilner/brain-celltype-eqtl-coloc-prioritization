@@ -2,9 +2,9 @@
 
 **Series note:** This is **Paper 3 of 4** in the GWAS × brain cell-type series. **It builds on Paper 1** (`gwas-brain-celltype-heritability`), which supplies the prioritized cell types and loci; Paper 2's concordance results inform cross-species interpretation of prioritized genes.
 
-**Concept figure:** see [figures/concept_figure.md](figures/concept_figure.md) for the canonical Mermaid concept diagram.
+![Concept figure: a GWAS risk locus is prioritized to a gene when its signal colocalizes with a cell-type-specific eQTL for that gene](figures/01-concept-schematic.png)
 
-*Concept figure: the Paper 3 pipeline — per-locus colocalization and TWAS against cell-type eQTLs converge on a locus × gene × cell-type prioritization table. (Mermaid-renderable version: [figures/concept_figure.md](figures/concept_figure.md).)*
+*Figure 1: A GWAS risk locus is prioritized to a gene when its signal colocalizes with a cell-type-specific eQTL for that gene. (Editable Mermaid source: [figures/concept_figure.md](figures/concept_figure.md).)*
 
 ## Background
 
