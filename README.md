@@ -38,7 +38,7 @@ Pre-registered, captioned paper-style tables and planned figures for the results
 computation (grid design #10; coloc posterior table #13; TWAS table #12; Paper-1 concordance #11;
 L2G ranked table with druggability #8/#7; figures #17; re-run #15). The one completed result to
 date is synthetic-data validation of the coloc/TWAS utilities (docs/RESULTS.md Table 6):
-54/54 tests pass on `main`.
+59/59 tests pass on `main`.
 
 ## What is included
 
@@ -54,8 +54,8 @@ date is synthetic-data validation of the coloc/TWAS utilities (docs/RESULTS.md T
 python -m pytest -q
 ```
 
-The suite is unittest-compatible (`python -m unittest discover -s tests -v` gives the same 54
-tests) and runs in well under a second on synthetic data only.
+The suite is unittest-compatible (`python -m unittest discover -s tests -v` gives the same 59
+tests) and runs in about a second on synthetic data only.
 
 ## Keywords
 

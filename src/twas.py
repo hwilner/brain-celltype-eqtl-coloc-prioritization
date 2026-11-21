@@ -41,6 +41,16 @@ Keeping the grid fixed (rather than data-adaptive or randomly searched)
 is part of what makes the weights pipeline deterministic end to end.
 """
 
+LD_EIGENVALUE_TOLERANCE = 1e-8
+"""Relative tolerance for the smallest eigenvalue an LD matrix may have.
+
+A correlation matrix is positive semi-definite, so its smallest eigenvalue
+is zero or positive. The tolerance is expressed relative to the largest
+eigenvalue so that a rank-deficient but valid correlation matrix - whose
+computed eigenvalues carry round-off of the order of the matrix norm - is
+not rejected, while a genuinely indefinite matrix still is.
+"""
+
 
 def _as_finite_matrix(values, name):
     """Return ``values`` as a two-dimensional finite float array.
@@ -277,6 +287,38 @@ def predict_expression(model, genotypes):
     return model["intercept"] + x_std @ model["weights"]
 
 
+def _require_positive_semi_definite(ld):
+    """Reject an LD matrix that is not a valid correlation matrix.
+
+    A correlation matrix is positive semi-definite by construction, so a
+    negative eigenvalue means the caller supplied a matrix that cannot be an
+    LD correlation matrix. The burden test is calibrated on the null
+    ``z ~ N(0, S)``, which is not a valid Gaussian draw for an indefinite
+    ``S``; the resulting z statistic would then not be standard normal and
+    the reported p-value would not be a p-value. The matrix is therefore
+    refused rather than silently accepted.
+
+    Args:
+        ld: Symmetric, unit-diagonal (n_snps, n_snps) matrix.
+
+    Raises:
+        ValueError: If the matrix has an eigenvalue below
+            ``-LD_EIGENVALUE_TOLERANCE`` times its largest eigenvalue.
+    """
+    # Symmetrize first: the symmetry check upstream uses a tolerance, so a
+    # residual asymmetry of the order of that tolerance must not reach the
+    # eigensolver, which reads a single triangle of the matrix.
+    symmetric = 0.5 * (ld + ld.T)
+    eigenvalues = np.linalg.eigvalsh(symmetric)
+    smallest = float(np.min(eigenvalues))
+    largest = float(np.max(eigenvalues))
+    if smallest < -LD_EIGENVALUE_TOLERANCE * largest:
+        raise ValueError(
+            "ld_matrix must be positive semi-definite to be a correlation "
+            f"matrix; its smallest eigenvalue is {smallest:.6g}"
+        )
+
+
 def twas_association(weights, gwas_z, ld_matrix):
     """Burden-style summary-statistic TWAS association test.
 
@@ -292,7 +334,8 @@ def twas_association(weights, gwas_z, ld_matrix):
         gwas_z: (n_snps,) GWAS z-scores at the same variants in the same
             order.
         ld_matrix: (n_snps, n_snps) LD correlation matrix for the variant
-            set; must be symmetric with unit diagonal.
+            set; must be symmetric with unit diagonal and positive
+            semi-definite.
 
     Returns:
         A dict with:
@@ -307,9 +350,9 @@ def twas_association(weights, gwas_z, ld_matrix):
     Raises:
         TypeError: On non-numeric input.
         ValueError: On dimensionality or length mismatches, non-finite
-            values, an asymmetric or non-unit-diagonal LD matrix, or a
-            non-positive ``w'S w`` (all-zero weights or a numerically
-            non-positive-semidefinite LD matrix).
+            values, an asymmetric, non-unit-diagonal or non-positive-semi-
+            definite LD matrix, or a non-positive ``w'S w`` (which, for a
+            positive semi-definite ``S``, means all-zero weights).
     """
     w = _as_finite_series(weights, "weights")
     z = _as_finite_series(gwas_z, "gwas_z")
@@ -328,6 +371,7 @@ def twas_association(weights, gwas_z, ld_matrix):
         raise ValueError("ld_matrix must be symmetric (it is a correlation matrix)")
     if not np.allclose(np.diag(ld), 1.0, rtol=1e-8, atol=1e-10):
         raise ValueError("ld_matrix must have unit diagonal (it is a correlation matrix)")
+    _require_positive_semi_definite(ld)
 
     weight_variance = float(w @ ld @ w)
     if weight_variance <= 0.0:
