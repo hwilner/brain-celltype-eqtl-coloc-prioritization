@@ -64,8 +64,19 @@ coloc/TWAS utilities on simulated summary statistics with planted ground truth; 
 eQTL data touched. Suite: `tests/test_coloc.py` + `tests/test_twas.py`, run with
 `python -m pytest -q` (unittest-compatible). *Fulfils the acceptance criteria of closed issues
 [#9](https://github.com/hwilner/brain-celltype-eqtl-coloc-prioritization/issues/9) (coloc) and
-[#6](https://github.com/hwilner/brain-celltype-eqtl-coloc-prioritization/issues/6) (TWAS);
-last verified 2026-10-13 on `main` (54/54 tests pass, ~0.1 s, Python 3.12).*
+[#6](https://github.com/hwilner/brain-celltype-eqtl-coloc-prioritization/issues/6) (TWAS).*
+
+**Table 6 verification record.** One row per executed re-run of the suite. Only the most recent
+row describes the current state of `main`; earlier rows are the historical record of the
+revisions they were run against.
+
+| Date | Ref | Scope | Outcome | Environment | Notes |
+|---|---|---|---|---|---|
+| 2026-10-13 | `main` | full suite | 54/54 tests pass | Python 3.12 | Issues #9 and #6 accepted. |
+| 2026-11-21 | `main` | full suite | 59/59 tests pass | Python 3.11 | Adds the LD positive-semi-definiteness check (issue #18), a null-calibration check driven through `twas_association` itself, the declared dependencies and pytest configuration (issue #19), and the CI workflow with a documented-test-count guard (issue #20). |
+
+This record covers the software only. It says nothing about Tables 1-5, whose authorizing issues
+are still open and whose cells therefore stay `—`.
 
 | Component | Planted ground truth | Recovery criterion | Result |
 |---|---|---|---|

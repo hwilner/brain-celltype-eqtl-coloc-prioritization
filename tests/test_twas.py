@@ -222,6 +222,22 @@ class TestAssociationTestRecoversPlantedSignal(unittest.TestCase):
         self.assertGreaterEqual(rejection_fraction, 0.02)
         self.assertLessEqual(rejection_fraction, 0.10)
 
+    def test_null_calibration_through_public_api(self):
+        # The same calibration check driven through twas_association itself.
+        # The test above recomputes the statistic inline and therefore
+        # cannot catch a defect in the function under test.
+        model = fitted_model()
+        rng = np.random.default_rng(203)
+        draws = LD_CHOLESKY @ rng.standard_normal((N_SNPS, 500))
+        rejections = sum(
+            1
+            for column in draws.T
+            if twas_association(model["weights"], column, LD_MATRIX)["p_value"] < 0.05
+        )
+        rejection_fraction = rejections / draws.shape[1]
+        self.assertGreaterEqual(rejection_fraction, 0.02)
+        self.assertLessEqual(rejection_fraction, 0.10)
+
 
 class TestAssociationTestProperties(unittest.TestCase):
     """The statistic matches its closed form and invariance properties."""
@@ -336,6 +352,40 @@ class TestInputValidation(unittest.TestCase):
         ld = np.eye(3) * 2.0
         with self.assertRaises(ValueError):
             twas_association([1.0, 1.0, 1.0], [0.1, 0.2, 0.3], ld)
+
+    def test_association_indefinite_ld_raises(self):
+        # A symmetric, unit-diagonal matrix with a negative eigenvalue is
+        # not a correlation matrix, so the null z ~ N(0, S) does not exist
+        # and the reported p-value would not be a p-value.
+        ld = np.array([[1.0, 1.5], [1.5, 1.0]])
+        self.assertLess(np.min(np.linalg.eigvalsh(ld)), 0.0)
+        with self.assertRaises(ValueError):
+            twas_association([1.0, 1.0], [0.1, 0.2], ld)
+
+    def test_association_singular_psd_ld_is_accepted(self):
+        # A rank-deficient but valid correlation matrix stays acceptable.
+        # Its computed smallest eigenvalue is a tiny negative number
+        # (-5.8e-16) produced by the eigensolver's round-off, not
+        # indefiniteness, so the check must tolerate it.
+        ld = np.ones((3, 3))
+        self.assertLess(np.min(np.linalg.eigvalsh(ld)), 0.0)
+        result = twas_association([1.0, 1.0, 1.0], [0.1, 0.2, 0.3], ld)
+        self.assertGreater(result["weight_variance"], 0.0)
+
+    def test_association_mildly_indefinite_ld_raises(self):
+        # The negative eigenvalue here is small but far above the
+        # round-off tolerance, so the matrix is refused.
+        ld = np.array([[1.0, 1.0 + 1e-6], [1.0 + 1e-6, 1.0]])
+        self.assertLess(np.min(np.linalg.eigvalsh(ld)), -1e-8 * np.max(np.linalg.eigvalsh(ld)))
+        with self.assertRaises(ValueError):
+            twas_association([1.0, 1.0], [0.1, 0.2], ld)
+
+    def test_association_numerically_psd_ld_is_accepted(self):
+        # The smallest eigenvalue is negative but within the round-off
+        # tolerance of the eigensolver, so the matrix is accepted.
+        ld = np.array([[1.0, 1.0 + 1e-10], [1.0 + 1e-10, 1.0]])
+        result = twas_association([1.0, 1.0], [0.1, 0.2], ld)
+        self.assertGreater(result["weight_variance"], 0.0)
 
     def test_association_all_zero_weights_raise(self):
         with self.assertRaises(ValueError):

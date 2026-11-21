@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brain-celltype-eqtl-coloc-prioritization"
+version = "0.1.0"
+description = "Data-free coloc and TWAS utilities for cell-type eQTL gene prioritization."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[tool.setuptools]
+# The utilities live in a top-level "src" package, which is the import path
+# the test suite uses ("from src.twas import ..."). Naming the package
+# explicitly keeps the build independent of setuptools' flat-layout
+# auto-discovery, which would otherwise see "src", "tests" and "docs" and
+# refuse to build.
+packages = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+# The test suite is the only place the utilities are imported, so restrict
+# collection to it and keep the run reproducible.
+testpaths = ["tests"]
+# Put the repository root on sys.path so that "import src.<module>" resolves
+# from any working directory. Without this, pytest derives its rootdir from
+# the arguments it was given, never loads the repository-root conftest.py,
+# and the suite dies at import with "ModuleNotFoundError: No module named
+# 'src'" whenever it is not started from the repository root.
+pythonpath = ["."]
+addopts = "-ra"
