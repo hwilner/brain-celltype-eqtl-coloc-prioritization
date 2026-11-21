@@ -59,6 +59,11 @@ The suite is unittest-compatible (`python -m unittest discover -s tests -v` give
 tests) and runs in about a second on synthetic data only. It collects from any working
 directory, not only from the repository root.
 
+Continuous integration (`.github/workflows/ci.yml`) runs the suite on Python 3.10, 3.11 and
+3.12, runs it once more from outside the repository root, builds the declared package, and
+checks that the test count quoted in this file and in `docs/RESULTS.md` still matches the
+number of tests pytest collects (`tools/check_test_count.py`).
+
 ## Keywords
 
 GWAS, eQTL, colocalization, TWAS, PsychENCODE, cell-type, Alzheimer's disease, Parkinson's disease, reproducible research.

@@ -73,7 +73,7 @@ revisions they were run against.
 | Date | Ref | Scope | Outcome | Environment | Notes |
 |---|---|---|---|---|---|
 | 2026-10-13 | `main` | full suite | 54/54 tests pass | Python 3.12 | Issues #9 and #6 accepted. |
-| 2026-11-21 | `main` | full suite | 59/59 tests pass | Python 3.11 | Adds the LD positive-semi-definiteness check (issue #18) and a null-calibration check driven through `twas_association` itself. |
+| 2026-11-21 | `main` | full suite | 59/59 tests pass | Python 3.11 | Adds the LD positive-semi-definiteness check (issue #18), a null-calibration check driven through `twas_association` itself, the declared dependencies and pytest configuration (issue #19), and the CI workflow with a documented-test-count guard (issue #20). |
 
 This record covers the software only. It says nothing about Tables 1-5, whose authorizing issues
 are still open and whose cells therefore stay `—`.
