@@ -51,11 +51,13 @@ date is synthetic-data validation of the coloc/TWAS utilities (docs/RESULTS.md T
 ## Use and validation
 
 ```bash
+python -m pip install "numpy>=1.24" "pytest>=7.0"
 python -m pytest -q
 ```
 
 The suite is unittest-compatible (`python -m unittest discover -s tests -v` gives the same 59
-tests) and runs in about a second on synthetic data only.
+tests) and runs in about a second on synthetic data only. It collects from any working
+directory, not only from the repository root.
 
 ## Keywords
 

@@ -1,0 +1,10 @@
+# Python bytecode and build artefacts
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+
+# Test and tooling caches
+.pytest_cache/
+.coverage
