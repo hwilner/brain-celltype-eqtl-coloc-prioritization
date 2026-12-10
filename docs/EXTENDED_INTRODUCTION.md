@@ -1,12 +1,12 @@
-# Extended Introduction — Paper 3: Cell-Type eQTL Colocalization for Locus-to-Gene Prioritization
+# Extended Introduction — Cell-Type eQTL Colocalization for Locus-to-Gene Prioritization
 
 *A no-prerequisites walkthrough. Every technical idea is first shown on a tiny made-up example you can verify by hand.*
 
-**Builds on:** Paper 1 (`gwas-brain-celltype-heritability`), which supplies the prioritized cell types and loci — with **real results already in hand**: FinnGen R11 Alzheimer's (AD) heritability concentrated in OPCs (z = 5.73), vascular cells (z = 5.51), and microglia (z = 3.84); Parkinson's (PD) enriched in 11 cell clusters at FDR < 0.05 (top: CA4_197, p = 5.3e-13). **Informed by:** Paper 2's cross-species concordance. **Consumed by:** Paper 4 (`psych-gwas-celltype-extension`), which reuses this pipeline unchanged.
+**Builds on:** the companion repository `gwas-brain-celltype-heritability`, which supplies the prioritized cell types and loci — with **real results already in hand**: FinnGen R11 Alzheimer's (AD) heritability concentrated in OPCs (z = 5.73), vascular cells (z = 5.51), and microglia (z = 3.84); Parkinson's (PD) enriched in 11 cell clusters at FDR < 0.05 (top: CA4_197, p = 5.3e-13). **Informed by:** the cross-species concordance analysis in `gwas-cross-species-celltype-mapping`. The pipeline here is designed for unchanged reuse on psychiatric GWAS in later work.
 
 ![Concept figure: GWAS risk loci and cell-type brain eQTLs feed Bayesian colocalization and TWAS, producing a locus-by-gene-by-cell-type prioritization table.](figures/01-concept-schematic.png)
 
-*Concept figure: the Paper 3 pipeline in one picture. (Mermaid-renderable version: [figures/concept_figure.md](figures/concept_figure.md).)*
+*Concept figure: the pipeline in one picture.*
 
 ![Data collection and measurement workflow: cell-type-resolved eQTL summary data from brain single-cell studies are paired with harmonized GWAS loci for colocalization analysis](figures/02-data-collection.png)
 
@@ -59,7 +59,7 @@ Most risk spellings sit not inside genes but near the **dials** (regulatory DNA)
 
 Same procedure, new trait: instead of "disease vs. not," the trait is "how loud is gene X in this cell type." The climb (10.5 → 14.5 → 19.5) says: *position P is a dial for gene X in microglia*. Cell-type eQTL catalogs — from single-nucleus studies across hundreds of brain donors, now exceeding 1.4 million associations across ~28 brain cell types — are millions of such measurements, one per variant × gene × cell type.
 
-Why cell type is the crux: bulk-tissue eQTLs average across dozens of cell types. A dial that only works in microglia (a few percent of cortical cells) is diluted to invisibility in a bulk average, and a bulk hit can't say which cell it acts in. Paper 1's real AD results point at microglia and other non-neuronal types — exactly where bulk averages are weakest.
+Why cell type is the crux: bulk-tissue eQTLs average across dozens of cell types. A dial that only works in microglia (a few percent of cortical cells) is diluted to invisibility in a bulk average, and a bulk hit can't say which cell it acts in. The real AD results of `gwas-brain-celltype-heritability` point at microglia and other non-neuronal types — exactly where bulk averages are weakest.
 
 ## Ingredient 4: colocalization — are two peaks the same mountain?
 
@@ -84,11 +84,11 @@ The two maps rise and fall *together*, peaking at the same position. That is wha
 
 A significant answer nominates the gene without ever measuring expression in the GWAS participants. Genes significant by **both** colocalization and TWAS are our high-confidence calls.
 
-Two shorthand terms from Paper 1, reused here: **heritability** is the fraction of differences between people that lines up with DNA spelling differences overall; an **enrichment z-score** is "excess disease signal in a gene set, divided by how much that excess would wobble by chance" [12]. And **FDR**: testing thousands of locus × gene × cell-type combinations means some would pass by luck (flip 436 coins and one lands heads 8 times running); the FDR q-value caps the expected fraction of such false alarms in our hit lists.
+Two shorthand terms from the companion heritability analysis, reused here: **heritability** is the fraction of differences between people that lines up with DNA spelling differences overall; an **enrichment z-score** is "excess disease signal in a gene set, divided by how much that excess would wobble by chance" [12]. And **FDR**: testing thousands of locus × gene × cell-type combinations means some would pass by luck (flip 436 coins and one lands heads 8 times running); the FDR q-value caps the expected fraction of such false alarms in our hit lists.
 
-## What Paper 1 gives us, and what's missing
+## What the heritability analysis gives us, and what's missing
 
-Paper 1 answered *where*: AD heritability piles up in OPC, vascular, and microglial gene programs; PD heritability in 11 fine neuronal clusters. But enrichment is genome-wide and cell-type-level — it never names a gene at a locus. This paper answers *which gene*. The two designs validate each other: a colocalized gene in a Paper-1-enriched cell type is far more credible than either signal alone [7,8,9,10].
+The companion repository `gwas-brain-celltype-heritability` answered *where*: AD heritability piles up in OPC, vascular, and microglial gene programs; PD heritability in 11 fine neuronal clusters. But enrichment is genome-wide and cell-type-level — it never names a gene at a locus. This repository answers *which gene*. The two designs validate each other: a colocalized gene in a heritability-enriched cell type is far more credible than either signal alone [7,8,9,10].
 
 ```mermaid
 graph TD
@@ -106,7 +106,7 @@ graph TD
 
 ```mermaid
 flowchart TD
-    A[Harmonized AD/PD GWAS<br/>Paper 1 outputs] --> B[Clump into independent loci<br/>+ credible regions]
+    A[Harmonized AD/PD GWAS<br/>heritability-analysis outputs] --> B[Clump into independent loci<br/>+ credible regions]
     C[Cell-type brain eQTL catalog<br/>>1.4M associations, ~28 cell types] --> D[coloc per locus x gene x cell type<br/>-> PP4]
     B --> D
     C --> E[TWAS with cell-type<br/>expression references]
@@ -114,30 +114,21 @@ flowchart TD
     D --> F{Cross-method agreement?}
     E --> F
     F -->|coloc PP4 high AND TWAS significant| G[High-confidence locus-to-gene table]
-    H[Paper 1 heritability-enriched cell types] --> I[Concordance check]
+    H[Heritability-enriched cell types<br/>from gwas-brain-celltype-heritability] --> I[Concordance check]
     G --> I
     I --> J[Druggability annotation<br/>DrugBank / ChEMBL] --> K[Ranked locus x gene x cell-type table]
 ```
 
-## Where this paper sits in the series
-
-```mermaid
-flowchart LR
-    P1[gwas-brain-celltype-heritability<br/>Paper 1: WHERE risk concentrates<br/>REAL: AD OPC/Vasc/Micro; PD 11 clusters] --> P3[brain-celltype-eqtl-coloc-prioritization<br/>Paper 3: THIS PAPER - WHICH GENE]
-    P2[gwas-cross-species-celltype-mapping<br/>Paper 2: conserved in mouse?] --> P3
-    P3 --> P4[psych-gwas-celltype-extension<br/>Paper 4: same pipeline on SCZ/BIP/MDD/ADHD]
-```
-
 ## Prior work and the gap
 
-Giambartolomei et al. built the coloc framework [5]; Gusev et al. built TWAS [6]. Large bulk brain eQTL efforts (GTEx, PsychENCODE) enabled bulk-level colocalization, and locus-specific follow-ups have implicated genes such as *TREM2* and *BIN1* in AD [1]. But the flagship AD/PD GWAS papers [1,2] predate cell-type eQTL catalogs, and nobody has run genome-wide, per-cell-type colocalization and TWAS for AD and PD conditioned on heritability-prioritized cell types — producing a locus × gene × cell-type prioritization table with cross-method consistency checks. That is this paper.
+Giambartolomei et al. built the coloc framework [5]; Gusev et al. built TWAS [6]. Large bulk brain eQTL efforts (GTEx, PsychENCODE) enabled bulk-level colocalization, and locus-specific follow-ups have implicated genes such as *TREM2* and *BIN1* in AD [1]. But the flagship AD/PD GWAS papers [1,2] predate cell-type eQTL catalogs, and nobody has run genome-wide, per-cell-type colocalization and TWAS for AD and PD conditioned on heritability-prioritized cell types — producing a locus × gene × cell-type prioritization table with cross-method consistency checks. That is the goal of this repository.
 
 ## What this could change
 
 1. A locus × gene × cell-type table for AD and PD with a posterior evidence number per assignment — the difference between "somewhere in this neighborhood" and "this gene, in microglia, with PP4 = 0.9."
 2. A count of how many loci gain a candidate gene only when cell-type (not bulk) eQTLs are used — measuring what single-cell references buy.
 3. A druggable-target shortlist (overlap with DrugBank/ChEMBL) grounded in cell-type-specific genetic evidence.
-4. The pipeline, frozen, reused unchanged by Paper 4 on psychiatric GWAS.
+4. The pipeline, frozen, reusable unchanged on psychiatric GWAS in later work.
 
 ## Learning links
 

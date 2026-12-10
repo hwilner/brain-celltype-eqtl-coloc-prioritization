@@ -1,4 +1,4 @@
-# Methods — Paper 3: Cell-Type eQTL Coloc/TWAS Prioritization
+# Methods — Cell-Type eQTL Coloc/TWAS Prioritization
 
 **Audience:** new contributors. This file states what is done, what is intended, every planned design decision with rationale, and the hygiene rules. References use the numbering of `docs/INTRODUCTION.md`.
 
@@ -11,7 +11,7 @@ Honest status: **this repository is at the scaffolding stage. No analysis has be
 - `docs/` — this documentation set.
 - Issue cards defining the planned work (linked below).
 
-No GWAS, eQTL, or drug-database data have been ingested. All biological numbers quoted in docs (e.g., Paper 1's AD OPC/Vascular/Microglia and PD cluster enrichments) belong to the foundation repo `gwas-brain-celltype-heritability`.
+No GWAS, eQTL, or drug-database data have been ingested. All biological numbers quoted in docs (e.g., the AD OPC/Vascular/Microglia and PD cluster enrichments) belong to the companion repo `gwas-brain-celltype-heritability`.
 
 ## Intended
 
@@ -28,7 +28,7 @@ Planned pipeline, mapped to open issues:
 ## Design decisions and rationale
 
 ### D1. Locus definition
-Genome-wide significant AD [1]/PD [2] hits are clumped from Paper 1's harmonized summary statistics; each locus = lead variant ± LD-informed window, with the credible set retained for prior sensitivity. Rationale: identical harmonization to Paper 1 keeps Paper-1↔Paper-3 concordance checks method-matched.
+Genome-wide significant AD [1]/PD [2] hits are clumped from the harmonized summary statistics of `gwas-brain-celltype-heritability`; each locus = lead variant ± LD-informed window, with the credible set retained for prior sensitivity. Rationale: identical harmonization to the companion heritability analysis keeps the concordance checks against it method-matched.
 
 ### D2. Evidence method: coloc vs. SMR vs. TWAS — assumptions and when each is valid — UNDECIDED as primary; all three planned
 - **coloc [5].** *Assumptions:* at most one causal variant per trait per locus (single-causal-variant assumption); traits measured in overlapping ancestry; summary statistics well-calibrated. *Valid when:* the locus is simple (no allelic heterogeneity) and LD references match. *Failure mode:* heterogeneity inflates PP3 (two variants) and kills PP4 even for genuinely causal genes.
@@ -41,16 +41,16 @@ Genome-wide significant AD [1]/PD [2] hits are clumped from Paper 1's harmonized
 - **Option A: PsychENCODE single-cell eQTLs.** Largest brain-matched resource, deep cell-type resolution; may carry data-use-agreement friction (Issue #4 explicitly tracks this).
 - **Option B: openly processed sc-eQTL catalog (>1.4M associations, ~28 cell types, ~388 donors).** Immediately usable, no DUA; slightly coarser cell-type labels.
 
-**Selection rule:** start with B for pipeline development and primary grid (no access risk). If the DUA resolves before the freeze date set in Issue #5, rerun the grid with A and report concordance; if A adds cell types absent from B (e.g., finer microglial states matching Paper 1's AD hits), those types become the primary claims and B the replication. If the DUA does not resolve, B is primary and the limitation is stated.
+**Selection rule:** start with B for pipeline development and primary grid (no access risk). If the DUA resolves before the freeze date set in Issue #5, rerun the grid with A and report concordance; if A adds cell types absent from B (e.g., finer microglial states matching the AD hits of `gwas-brain-celltype-heritability`), those types become the primary claims and B the replication. If the DUA does not resolve, B is primary and the limitation is stated.
 
 ### D4. Priors and LD sensitivity
 Coloc priors (p1, p2, p12) default to the published standard; sensitivity runs vary p12 one order of magnitude each way and swap LD reference panels. Rationale: PP4 is prior-sensitive at moderate-evidence loci; claims that survive the prior grid are the ones we put in the headline table.
 
 ### D5. Multiple testing
-FDR within trait × cell type for the grid; a stringent genome-wide threshold for primary claims; loci are tested for all genes in the credible region, so per-locus gene counts enter the FDR pool. Rationale: matches the pre-registered analysis plan in the issue cards and keeps Paper 4's reuse trivially comparable.
+FDR within trait × cell type for the grid; a stringent genome-wide threshold for primary claims; loci are tested for all genes in the credible region, so per-locus gene counts enter the FDR pool. Rationale: matches the pre-registered analysis plan in the issue cards and keeps reuse of this pipeline in later work trivially comparable.
 
-### D6. Concordance with Paper 1
-Colocalizing cell types are tested for overlap with Paper 1's heritability-enriched types (hypergeometric on the shared taxonomy). Rationale: mutual validation — agreement means two independent statistical designs implicate the same cells.
+### D6. Concordance with the heritability analysis
+Colocalizing cell types are tested for overlap with the heritability-enriched types of `gwas-brain-celltype-heritability` (hypergeometric on the shared taxonomy). Rationale: mutual validation — agreement means two independent statistical designs implicate the same cells.
 
 ## Parametric vs. non-parametric decision guide
 
@@ -68,13 +68,13 @@ flowchart TD
 Concrete rules for this paper:
 
 - **coloc and TWAS: model-based (parametric)** — but every PP4 ≥ 0.8 claim must pass the sensitivity grid (priors × LD panel) and a TWAS cross-check. Rule: no headline number from a single parameterization.
-- **Overlap/concordance tests (coloc types vs. Paper 1 enriched types; druggability enrichment): parametric hypergeometric** with the background universe = all genes testable in both resources, always stated.
+- **Overlap/concordance tests (coloc types vs. heritability-enriched types; druggability enrichment): parametric hypergeometric** with the background universe = all genes testable in both resources, always stated.
 - **Cross-method agreement summaries across loci: non-parametric (sign test / permutation over locus labels)**, because the null distribution of "fraction of loci where coloc and TWAS agree" depends on LD structure we do not model. Rule: ≥10,000 permutations, fixed seed.
 - **Disagreement rule:** if parametric and permutation answers conflict, the non-parametric result governs and the assumption failure is investigated before publication.
 
 ## Hygiene rules
 
-- **Genome builds.** AD/PD summary statistics, eQTL catalogs, and LD references come in mixed GRCh37/GRCh38. **Mismatched builds break coloc catastrophically** (variant IDs and positions stop aligning). Record source build per file; lift with chain files; verify by variant-overlap percentage with Paper 1's harmonized inputs and spot-check landmark loci (APOE region for AD; SNCA region for PD).
+- **Genome builds.** AD/PD summary statistics, eQTL catalogs, and LD references come in mixed GRCh37/GRCh38. **Mismatched builds break coloc catastrophically** (variant IDs and positions stop aligning). Record source build per file; lift with chain files; verify by variant-overlap percentage with the harmonized inputs of `gwas-brain-celltype-heritability` and spot-check landmark loci (APOE region for AD; SNCA region for PD).
 - **Ancestry bias.** GWAS, eQTL donors, and LD panels are European-ancestry. eQTL effect sizes do not transfer cleanly across ancestries; this bounds portability and is stated wherever prioritized genes are reported.
 - **Checksums.** SHA-256 for every downloaded file (eQTL catalog, GTEx/PsychENCODE comparators, DrugBank/ChEMBL dumps), committed under `data/checksums.md` when acquisition begins (Issue #4).
 - **Seeds.** All stochastic steps (clumping tie-breaks, permutations, any TWAS cross-validation) take explicit seeds recorded in the run manifest.

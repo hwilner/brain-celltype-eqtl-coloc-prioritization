@@ -1,4 +1,4 @@
-# Brain Cell-Type eQTL Coloc/TWAS Prioritization (Paper 3)
+# Brain Cell-Type eQTL Coloc/TWAS Prioritization
 
 ## Introduction
 
@@ -6,14 +6,14 @@ This independent research repository plans and tracks gene prioritization for AD
 using cell-type-resolved colocalization and TWAS with PsychENCODE single-cell eQTLs. It provides
 data-free coloc utilities for transparent review and extension.
 
-This is **Paper 3** of the GWAS × brain cell-type series (4 papers). **It builds on Paper 1**
+It builds on the companion repository
 (`gwas-brain-celltype-heritability`), whose enrichment atlas defines the prioritized cell types
 and loci taken forward to gene-level analysis. See
 [docs/INTRODUCTION.md](docs/INTRODUCTION.md) for an introduction for new readers.
 
 ## Extended introduction
 
-Series context, scientific background, method rationale (coloc vs. TWAS vs. SMR), and the full
+Scientific background, method rationale (coloc vs. TWAS vs. SMR), and the full
 reference list live in [docs/EXTENDED_INTRODUCTION.md](docs/EXTENDED_INTRODUCTION.md).
 
 ## Materials and methods
@@ -35,7 +35,7 @@ are documented in [docs/METHODS.md](docs/METHODS.md). Planned work, mapped to op
 
 Pre-registered, captioned paper-style tables and planned figures for the results package are in
 [docs/RESULTS.md](docs/RESULTS.md); each is linked to the GitHub issue that authorizes its
-computation (grid design #10; coloc posterior table #13; TWAS table #12; Paper-1 concordance #11;
+computation (grid design #10; coloc posterior table #13; TWAS table #12; heritability concordance #11;
 L2G ranked table with druggability #8/#7; figures #17; re-run #15). The one completed result to
 date is synthetic-data validation of the coloc/TWAS utilities (docs/RESULTS.md Table 6):
 59/59 tests pass on `main`.

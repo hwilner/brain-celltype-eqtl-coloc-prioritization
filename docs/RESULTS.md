@@ -1,4 +1,4 @@
-# Results — Paper 3: Cell-Type eQTL Coloc/TWAS Prioritization
+# Results — Cell-Type eQTL Coloc/TWAS Prioritization
 
 **Status:** planning stage; no real-data analysis has been run. This file pre-registers the
 results-package structure: every table and figure below is a captioned, paper-style placeholder
@@ -18,7 +18,7 @@ recorded here. *Authorized by issue
 
 | Trait | Locus set (source) | Locus window | eQTL reference / cell-type panel | Coloc inclusion rule | TWAS confirmation rule |
 |---|---|---|---|---|---|
-| AD | — (Paper 1 prioritized loci; list fixed by #10) | lead variant ± LD-informed window, credible set retained (METHODS D1) | — (Option B open sc-eQTL catalog, ~28 cell types, is primary unless the PsychENCODE DUA resolves; METHODS D3) | PP4 ≥ 0.8, must survive p12 ×10/÷10 and LD-panel sensitivity grid (METHODS D2, D4) | TWAS significant after FDR within trait × cell type (METHODS D2, D5) |
+| AD | — (prioritized loci from `gwas-brain-celltype-heritability`; list fixed by #10) | lead variant ± LD-informed window, credible set retained (METHODS D1) | — (Option B open sc-eQTL catalog, ~28 cell types, is primary unless the PsychENCODE DUA resolves; METHODS D3) | PP4 ≥ 0.8, must survive p12 ×10/÷10 and LD-panel sensitivity grid (METHODS D2, D4) | TWAS significant after FDR within trait × cell type (METHODS D2, D5) |
 | PD | — (as above) | as above | as above | as above | as above |
 
 **Table 2: Coloc posterior summary per locus × gene × cell type.** Full grid over the
@@ -39,12 +39,12 @@ expression-model R² reported per gene as a model-quality gate. *Authorized by i
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 
-**Table 4: Concordance of colocalizing cell types with Paper 1 heritability-enriched cell types.**
+**Table 4: Concordance of colocalizing cell types with heritability-enriched cell types.**
 Hypergeometric overlap test on the shared taxonomy (METHODS D6); the background universe (all
 genes/cell types testable in both resources) is stated in the filled version. *Authorized by
 issue [#11](https://github.com/hwilner/brain-celltype-eqtl-coloc-prioritization/issues/11).*
 
-| Trait | Colocalizing cell types (PP4 ≥ 0.8) | Paper 1 enriched cell types | Overlap | Hypergeometric p | FDR q |
+| Trait | Colocalizing cell types (PP4 ≥ 0.8) | Heritability-enriched cell types | Overlap | Hypergeometric p | FDR q |
 |---|---|---|---|---|---|
 | AD | — | — | — | — | — |
 | PD | — | — | — | — | — |
@@ -104,6 +104,6 @@ ranked L2G table visualization, from versioned Tables 3 and 5. *Authorized by is
 ## Notes
 
 - All biological enrichment numbers referenced in docs (AD OPC/Vascular/Microglia, PD clusters)
-  belong to Paper 1 (`gwas-brain-celltype-heritability`); this repo reports gene-level evidence only.
+  belong to the companion repository `gwas-brain-celltype-heritability`; this repo reports gene-level evidence only.
 - No locus is claimed on any single method: headline claims require PP4 ≥ 0.8 plus TWAS FDR
   significance plus survival of the sensitivity grid (METHODS D2, D4).

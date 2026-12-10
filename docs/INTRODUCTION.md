@@ -1,10 +1,10 @@
-# Introduction — Paper 3: Cell-Type eQTL Colocalization for Locus-to-Gene Prioritization
+# Introduction — Cell-Type eQTL Colocalization for Locus-to-Gene Prioritization
 
-**Series note:** This is **Paper 3 of 4** in the GWAS × brain cell-type series. **It builds on Paper 1** (`gwas-brain-celltype-heritability`), which supplies the prioritized cell types and loci; Paper 2's concordance results inform cross-species interpretation of prioritized genes.
+This repository builds on the companion repository `gwas-brain-celltype-heritability`, which supplies the prioritized cell types and loci; the concordance results of `gwas-cross-species-celltype-mapping` inform cross-species interpretation of prioritized genes.
 
 ![Concept figure: a GWAS risk locus is prioritized to a gene when its signal colocalizes with a cell-type-specific eQTL for that gene](figures/01-concept-schematic.png)
 
-*Figure 1: A GWAS risk locus is prioritized to a gene when its signal colocalizes with a cell-type-specific eQTL for that gene. (Editable Mermaid source: [figures/concept_figure.md](figures/concept_figure.md).)*
+*Figure 1: A GWAS risk locus is prioritized to a gene when its signal colocalizes with a cell-type-specific eQTL for that gene.*
 
 ## Background
 
@@ -12,29 +12,29 @@ Genome-wide association studies have localized hundreds of risk loci for Alzheim
 
 The dominant mechanistic hypothesis for noncoding risk is regulatory: causal variants alter the expression of a nearby gene in a specific cell type. This predicts that the GWAS association signal at a locus should colocalize with an expression quantitative trait locus (eQTL) for the effector gene — in the relevant cell type. Bayesian colocalization provides a formal test, estimating the posterior probability that GWAS and eQTL signals share a single causal variant rather than two distinct variants in LD [5]. Transcriptome-wide association studies (TWAS) extend the idea by predicting genetically regulated expression into the GWAS and testing association directly [6].
 
-Until recently, brain eQTL resources were bulk-tissue. Bulk cortical eQTLs average over dozens of cell types, so a colocalization driven by a rare cell type (e.g., microglia, a few percent of cortical cells) is diluted or invisible, and a positive bulk colocalization cannot say *which* cell type mediates the effect. This matters most for exactly the diseases at stake: for AD, Paper 1 confirms and sharpens the known concentration of heritability in microglial and astrocyte programs [7,8], while for schizophrenia and depression the signal is neuronal but split across excitatory and inhibitory subtypes [9,10]. Cell-type-resolved eQTL maps change this picture. Single-nucleus eQTL studies across human brain donors now report expression-genetic effects resolved to major cell types — and increasingly to subtypes and glial states — at a scale where per-locus, per-cell-type colocalization against GWAS becomes feasible for the first time.
+Until recently, brain eQTL resources were bulk-tissue. Bulk cortical eQTLs average over dozens of cell types, so a colocalization driven by a rare cell type (e.g., microglia, a few percent of cortical cells) is diluted or invisible, and a positive bulk colocalization cannot say *which* cell type mediates the effect. This matters most for exactly the diseases at stake: for AD, the companion heritability analysis confirms and sharpens the known concentration of heritability in microglial and astrocyte programs [7,8], while for schizophrenia and depression the signal is neuronal but split across excitatory and inhibitory subtypes [9,10]. Cell-type-resolved eQTL maps change this picture. Single-nucleus eQTL studies across human brain donors now report expression-genetic effects resolved to major cell types — and increasingly to subtypes and glial states — at a scale where per-locus, per-cell-type colocalization against GWAS becomes feasible for the first time.
 
-Paper 1 of this series answers the *where* question at the level of heritability: which cell types carry excess trait heritability, using S-LDSC, MAGMA, and sc-linker on the Allen Brain Cell Atlas whole-human-brain taxonomy (~3M nuclei, >3,000 types) [11–14]. But heritability enrichment is genome-wide and cell-type-level; it does not nominate individual genes at individual loci. This paper answers the *which gene* question. The two designs are complementary and mutually validating: a gene prioritized by cell-type colocalization is far more credible when it sits in a cell type independently implicated by heritability enrichment, and heritability enrichments gain mechanistic specificity when they resolve into concrete locus-to-gene assignments. Cell-type eQTL colocalization is the bridge between the two.
+The companion repository `gwas-brain-celltype-heritability` answers the *where* question at the level of heritability: which cell types carry excess trait heritability, using S-LDSC, MAGMA, and sc-linker on the Allen Brain Cell Atlas whole-human-brain taxonomy (~3M nuclei, >3,000 types) [11–14]. But heritability enrichment is genome-wide and cell-type-level; it does not nominate individual genes at individual loci. This repository answers the *which gene* question. The two designs are complementary and mutually validating: a gene prioritized by cell-type colocalization is far more credible when it sits in a cell type independently implicated by heritability enrichment, and heritability enrichments gain mechanistic specificity when they resolve into concrete locus-to-gene assignments. Cell-type eQTL colocalization is the bridge between the two.
 
 ## Prior work and gap
 
 Giambartolomei et al. established Bayesian colocalization for summary data [5]; Gusev et al. established the TWAS framework [6]. Large brain eQTL efforts (PsychENCODE, GTEx brain tissues) have enabled bulk colocalization, and consortium papers have noted cell-type composition as a confounder. In neurodegeneration, locus-specific follow-ups have implicated microglial genes such as *TREM2* and *BIN1* for AD [1], but systematic, cell-type-resolved colocalization across all AD/PD loci has not been performed. Single-cell eQTL resources with >1M associations across ~28 brain cell types now exist and are openly available in processed form, yet the flagship GWAS papers [1,2] predated them and did not exhaust this integration.
 
-The gap: no study has run genome-wide colocalization and TWAS against cell-type brain eQTLs for AD and PD, conditioned on the heritability-prioritized cell types from Paper 1, to produce a locus × gene × cell-type prioritization table with cross-method consistency checks.
+The gap: no study has run genome-wide colocalization and TWAS against cell-type brain eQTLs for AD and PD, conditioned on the heritability-prioritized cell types from the companion heritability analysis, to produce a locus × gene × cell-type prioritization table with cross-method consistency checks.
 
 ## Research questions
 
 1. For each genome-wide significant AD and PD locus, which genes colocalize with cell-type eQTLs, and in which specific cell types?
-2. Do colocalizing genes and their implicated cell types recapitulate (and sharpen) the heritability enrichments of Paper 1?
+2. Do colocalizing genes and their implicated cell types recapitulate (and sharpen) the heritability enrichments of `gwas-brain-celltype-heritability`?
 3. How many loci change their candidate-gene assignment when bulk eQTLs are replaced by cell-type eQTLs?
-4. Which prioritized genes are druggable (overlap with pharmacological target databases), and which are supported cross-species (Paper 2)?
+4. Which prioritized genes are druggable (overlap with pharmacological target databases), and which are supported cross-species (see `gwas-cross-species-celltype-mapping`)?
 
 ## Data
 
 | Resource | Content | Scale | Access |
 |---|---|---|---|
 | Cell-type brain sc-eQTL catalog | eQTL summary statistics by cell type | >1.4M associations, ~28 cell types, ~388 donors | Open (processed) |
-| Paper 1 outputs | Harmonized AD/PD GWAS, prioritized cell types | This series | Internal |
+| `gwas-brain-celltype-heritability` outputs | Harmonized AD/PD GWAS, prioritized cell types | Companion repository | Internal |
 | AD GWAS (Bellenguez et al. 2022) [1] | Summary statistics | ~111k cases | Open (GWAS Catalog) |
 | PD GWAS (Nalls et al. 2019) [2] | Summary statistics | ~33k cases + proxies | Open |
 | Bulk brain eQTLs (GTEx/PsychENCODE) | Comparator | Hundreds of donors | Open |
@@ -42,13 +42,13 @@ The gap: no study has run genome-wide colocalization and TWAS against cell-type 
 
 ## Methods
 
-For every AD/PD genome-wide significant locus (clumped from harmonized summary statistics), we run coloc-style Bayesian colocalization [5] against eQTL signals for all genes in the credible region, separately for each available cell type, reporting posterior probabilities PP4 (shared causal variant). Loci lacking cell-type colocalization are re-tested against bulk eQTLs to measure resolution gains. TWAS [6] with cell-type expression references provides an independent association test; genes significant by both colocalization and TWAS are high-confidence. Results are intersected with Paper 1's heritability-enriched cell types (concordance test) and annotated for druggability. Multiple testing uses FDR within trait × cell type with a stringent genome-wide threshold for primary claims. Sensitivity analyses vary colocalization priors and LD reference.
+For every AD/PD genome-wide significant locus (clumped from harmonized summary statistics), we run coloc-style Bayesian colocalization [5] against eQTL signals for all genes in the credible region, separately for each available cell type, reporting posterior probabilities PP4 (shared causal variant). Loci lacking cell-type colocalization are re-tested against bulk eQTLs to measure resolution gains. TWAS [6] with cell-type expression references provides an independent association test; genes significant by both colocalization and TWAS are high-confidence. Results are intersected with the heritability-enriched cell types of `gwas-brain-celltype-heritability` (concordance test) and annotated for druggability. Multiple testing uses FDR within trait × cell type with a stringent genome-wide threshold for primary claims. Sensitivity analyses vary colocalization priors and LD reference.
 
 ## Expected contributions
 
 1. A locus × gene × cell-type prioritization table for AD and PD GWAS, with posterior evidence per assignment.
 2. Quantification of how often cell-type eQTLs resolve loci that bulk eQTLs cannot.
-3. A validated, reusable coloc/TWAS pipeline applied unchanged to psychiatric GWAS in Paper 4.
+3. A validated, reusable coloc/TWAS pipeline designed for unchanged reuse on psychiatric GWAS in later work.
 4. A druggable-target shortlist grounded in cell-type-specific genetic evidence.
 
 ## Scope and boundary
